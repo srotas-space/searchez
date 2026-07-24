@@ -1,0 +1,37 @@
+[package]
+name = "searchex"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+authors = ["SNM Maurya <snmmaurya@gmail.com>"]
+description = "A searchable-model layer for Rust: make a type searchable, keep the index in sync, and search with real relevance ranking — over a pluggable backend, with a batteries-included in-memory engine that needs no external service."
+license = "MIT"
+repository = "https://github.com/srotas-space/searchex"
+documentation = "https://docs.rs/searchex"
+homepage = "https://github.com/srotas-space/searchex"
+readme = "README.md"
+keywords = ["search", "fulltext", "bm25", "index", "searchkick"]
+categories = ["text-processing", "database", "web-programming"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+async-trait = "0.1"
+thiserror = "2"
+
+# Optional server backend. Pulls in the Meilisearch client (and, transitively,
+# an HTTP stack) only when the `meilisearch` feature is enabled — the default
+# build stays light with just the in-memory backend.
+meilisearch-sdk = { version = "0.28", optional = true }
+
+[features]
+default = []
+# A production backend backed by a Meilisearch server.
+meilisearch = ["dep:meilisearch-sdk"]
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+
+[package.metadata.docs.rs]
+# Document the optional backend too.
+features = ["meilisearch"]
