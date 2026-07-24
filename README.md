@@ -1,5 +1,6 @@
 <div align="center">
 <img src="https://srotasspace.s3.ap-south-1.amazonaws.com/srotas.svg" alt="Searchex" width="100" />
+</div>
 
 # searchex
 
