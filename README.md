@@ -1,3 +1,6 @@
+<div align="center">
+<img src="https://srotasspace.s3.ap-south-1.amazonaws.com/srotas.svg" alt="Searchex" width="100" />
+
 # searchex
 
 [![crates.io](https://img.shields.io/crates/v/searchex)](https://crates.io/crates/searchex)
@@ -184,3 +187,22 @@ Not yet built (contributions welcome):
 ## License
 
 MIT
+
+
+---
+
+Made with ❤️ by [Srotas Space](https://open-source.srotas.space)
+
+---
+
+## 👥 Contributors
+
+- **[Sandeep Maurya](https://github.com/srotas-space)** - Creator & Lead Developer
+  <img src="https://srotasspace.s3.ap-south-1.amazonaws.com/snm.png" alt="Sandeep Maurya" width="80" height="80" style="border-radius: 50%;">
+  [LinkedIn](https://www.linkedin.com/in/snmmaurya/)
+
+
+---
+
+
+[![GitHub stars](https://img.shields.io/github/stars/srotas-space/searchex?style=social)](https://github.com/srotas-space/searchex)
