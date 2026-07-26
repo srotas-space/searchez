@@ -25,7 +25,7 @@ Ruby's Searchkick.
 
 ```toml
 [dependencies]
-searchez = "2.0.0"
+searchez = "1.0.0"
 ```
 
 ## Quick start
@@ -136,7 +136,7 @@ A production backend backed by a [Meilisearch](https://www.meilisearch.com/)
 server:
 
 ```toml
-searchez = { version = "2.0.0", features = ["meilisearch"] }
+searchez = { version = "1.0.0", features = ["meilisearch"] }
 ```
 
 ```rust,ignore
@@ -173,7 +173,7 @@ hydration code all stay put.
 
 ## Status & roadmap
 
-`2.0.0` — the abstraction, a BM25-ranked in-memory backend (fully tested), and a
+`1.0.0` — the abstraction, a BM25-ranked in-memory backend (fully tested), and a
 Meilisearch backend (compile-verified, live-verification pending).
 
 Not yet built (contributions welcome):
