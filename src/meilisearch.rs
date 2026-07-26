@@ -1,16 +1,16 @@
-// searchex/src/meilisearch.rs
+// searchez/src/meilisearch.rs
 //
 // A production backend backed by a Meilisearch server. Enabled by the
-// `meilisearch` feature. searchex's `Searchable` models, index/search calls and
+// `meilisearch` feature. searchez's `Searchable` models, index/search calls and
 // hydration code are unchanged — only the backend swaps.
 //
 // Two Meilisearch specifics worth knowing:
-//   * Every document needs a primary-key field. searchex ids are strings, so we
-//     inject the id into each document under `SEARCHEX_ID` and declare that the
+//   * Every document needs a primary-key field. searchez ids are strings, so we
+//     inject the id into each document under `SEARCHEZ_ID` and declare that the
 //     primary key. Meilisearch primary-key values must match `^[a-zA-Z0-9_-]+$`,
 //     so ids should avoid `/`, `.` and spaces.
 //   * Filtering requires the fields to be declared *filterable* on the index
-//     first (a Meilisearch requirement, not searchex's). Call
+//     first (a Meilisearch requirement, not searchez's). Call
 //     [`MeilisearchBackend::set_filterable_attributes`] once at setup for any
 //     field you filter on, or filtered searches will error.
 
@@ -22,8 +22,8 @@ use async_trait::async_trait;
 use meilisearch_sdk::client::Client;
 use serde_json::{Map, Value};
 
-/// The document field searchex uses as Meilisearch's primary key.
-const SEARCHEX_ID: &str = "searchex_id";
+/// The document field searchez uses as Meilisearch's primary key.
+const SEARCHEZ_ID: &str = "searchez_id";
 
 /// A [`Backend`] talking to a Meilisearch server.
 pub struct MeilisearchBackend {
@@ -36,7 +36,7 @@ impl MeilisearchBackend {
     ///
     /// ```ignore
     /// let backend = MeilisearchBackend::new("http://localhost:7700", Some("masterKey"))?;
-    /// let engine = searchex::SearchEngine::new(backend);
+    /// let engine = searchez::SearchEngine::new(backend);
     /// ```
     pub fn new(url: impl Into<String>, api_key: Option<impl Into<String>>) -> Result<Self> {
         let client = Client::new(url.into(), api_key.map(Into::into))
@@ -66,15 +66,15 @@ impl MeilisearchBackend {
     }
 }
 
-/// Merge the searchex id into the document as the primary key, and hand back a
+/// Merge the searchez id into the document as the primary key, and hand back a
 /// plain JSON object Meilisearch can store.
 fn to_meili_doc(doc: &IndexDoc) -> Value {
     let mut map: Map<String, Value> = doc.document.as_map().clone();
-    map.insert(SEARCHEX_ID.to_string(), Value::String(doc.id.clone()));
+    map.insert(SEARCHEZ_ID.to_string(), Value::String(doc.id.clone()));
     Value::Object(map)
 }
 
-/// Turn searchex filters into a Meilisearch filter expression: `field = value`
+/// Turn searchez filters into a Meilisearch filter expression: `field = value`
 /// clauses ANDed together. Strings are quoted; numbers and booleans are bare.
 fn filter_expr(query: &Query) -> Option<String> {
     if query.filters.is_empty() {
@@ -96,11 +96,11 @@ fn filter_expr(query: &Query) -> Option<String> {
     Some(clauses.join(" AND "))
 }
 
-/// Reconstruct a searchex [`Hit`] from a returned Meilisearch document: lift the
+/// Reconstruct a searchez [`Hit`] from a returned Meilisearch document: lift the
 /// injected id back out, and hand the rest of the fields back as the document.
 fn to_hit(mut map: Map<String, Value>, score: Option<f32>) -> Hit {
     let id = map
-        .remove(SEARCHEX_ID)
+        .remove(SEARCHEZ_ID)
         .map(|v| match v {
             Value::String(s) => s,
             other => other.to_string(),
@@ -123,7 +123,7 @@ impl Backend for MeilisearchBackend {
         let task = self
             .client
             .index(index)
-            .add_or_replace(&payload, Some(SEARCHEX_ID))
+            .add_or_replace(&payload, Some(SEARCHEZ_ID))
             .await
             .map_err(map_err)?;
         // Wait for indexing so a subsequent search sees the write — matching the

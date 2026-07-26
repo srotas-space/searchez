@@ -1,8 +1,8 @@
-// End-to-end behaviour of searchex over the in-memory backend: the sync
+// End-to-end behaviour of searchez over the in-memory backend: the sync
 // lifecycle (index / update / remove / reindex), real BM25 relevance ordering,
 // filtering, paging, and the hydration id path.
 
-use searchex::{Document, MemoryBackend, Query, Searchable, SearchEngine};
+use searchez::{Document, MemoryBackend, Query, Searchable, SearchEngine};
 
 #[derive(Clone)]
 struct Article {

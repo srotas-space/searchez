@@ -1,14 +1,14 @@
 [package]
-name = "searchex"
-version = "0.1.2"
+name = "searchez"
+version = "0.1.0"
 edition = "2021"
 rust-version = "1.75"
 authors = ["SNM Maurya <snmmaurya@gmail.com>"]
 description = "A searchable-model layer for Rust: make a type searchable, keep the index in sync, and search with real relevance ranking — over a pluggable backend, with a batteries-included in-memory engine that needs no external service."
 license = "MIT"
-repository = "https://github.com/srotas-space/searchex"
-documentation = "https://docs.rs/searchex"
-homepage = "https://github.com/srotas-space/searchex"
+repository = "https://github.com/srotas-space/searchez"
+documentation = "https://docs.rs/searchez"
+homepage = "https://github.com/srotas-space/searchez"
 readme = "README.md"
 keywords = ["search", "fulltext", "bm25", "index", "searchkick"]
 categories = ["text-processing", "database", "web-programming"]

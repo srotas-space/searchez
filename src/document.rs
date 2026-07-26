@@ -1,4 +1,4 @@
-// searchex/src/document.rs
+// searchez/src/document.rs
 //
 // The neutral representation of a record in the index. A `Searchable` type maps
 // itself to a `Document`; the backend tokenizes its text for full-text search,
@@ -10,7 +10,7 @@ use serde_json::{Map, Value};
 /// from a `serde_json::json!({...})` object.
 ///
 /// ```
-/// use searchex::Document;
+/// use searchez::Document;
 /// let doc = Document::new()
 ///     .field("title", "The Rust Programming Language")
 ///     .field("year", 2018);

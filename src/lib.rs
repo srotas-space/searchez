@@ -1,10 +1,10 @@
-//! # searchex — a searchable-model layer for Rust
+//! # searchez — a searchable-model layer for Rust
 //!
 //! The Rust ecosystem has excellent search *engines* (tantivy, meilisearch,
 //! opensearch) and nothing above them: no way to say "this model is
 //! searchable", keep its index in sync as records change, and turn results back
 //! into records. Every project rewrites the same `to_document()`, the same
-//! post-save index call, and the same bespoke backfill binary. searchex is that
+//! post-save index call, and the same bespoke backfill binary. searchez is that
 //! missing layer.
 //!
 //! Three pieces:
@@ -16,7 +16,7 @@
 //!    nothing above the [`Backend`] trait changes.
 //!
 //! ```
-//! use searchex::{Searchable, SearchEngine, MemoryBackend, Document, Query};
+//! use searchez::{Searchable, SearchEngine, MemoryBackend, Document, Query};
 //!
 //! struct Product { id: u64, name: String, in_stock: bool }
 //!
@@ -28,7 +28,7 @@
 //!     }
 //! }
 //!
-//! # async fn demo() -> searchex::Result<()> {
+//! # async fn demo() -> searchez::Result<()> {
 //! let engine = SearchEngine::new(MemoryBackend::new());
 //! engine.index(&Product { id: 1, name: "Dark Roast Coffee".into(), in_stock: true }).await?;
 //!

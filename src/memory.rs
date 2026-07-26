@@ -1,4 +1,4 @@
-// searchex/src/memory.rs
+// searchez/src/memory.rs
 //
 // The batteries-included backend: an in-memory inverted index with BM25 ranking.
 // No server, no external service — the "runs on your laptop" default, and the

@@ -1,4 +1,4 @@
-// searchex/src/backend.rs
+// searchez/src/backend.rs
 //
 // The pluggable engine seam. `SearchEngine` is written entirely against this
 // trait, so the in-memory backend and any future server backend (Meilisearch,

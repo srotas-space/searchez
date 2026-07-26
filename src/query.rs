@@ -1,4 +1,4 @@
-// searchex/src/query.rs
+// searchez/src/query.rs
 //
 // What you ask for, and what comes back.
 
@@ -15,7 +15,7 @@ pub struct Filter {
 /// A search request: optional full-text, zero or more exact filters, and a page.
 ///
 /// ```
-/// use searchex::Query;
+/// use searchez::Query;
 /// let q = Query::text("dark roast")
 ///     .filter("in_stock", true)
 ///     .limit(10);

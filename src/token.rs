@@ -1,4 +1,4 @@
-// searchex/src/token.rs
+// searchez/src/token.rs
 //
 // Turning text into terms. A deliberately simple, dependency-free analyzer:
 // lowercase, split on non-alphanumeric, keep the pieces. Good enough for the

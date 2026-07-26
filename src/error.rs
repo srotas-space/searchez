@@ -1,4 +1,4 @@
-// searchex/src/error.rs
+// searchez/src/error.rs
 
 use thiserror::Error;
 

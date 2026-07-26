@@ -1,12 +1,12 @@
 <div align="center">
-<img src="https://srotasspace.s3.ap-south-1.amazonaws.com/srotas.svg" alt="Searchex" width="100" />
+<img src="https://srotasspace.s3.ap-south-1.amazonaws.com/srotas.svg" alt="Searchez" width="100" />
 </div>
 
-# searchex
+# searchez
 
-[![crates.io](https://img.shields.io/crates/v/searchex)](https://crates.io/crates/searchex)
-[![Documentation](https://docs.rs/searchex/badge.svg)](https://docs.rs/searchex)
-[![License](https://img.shields.io/crates/l/searchex)](LICENSE)
+[![crates.io](https://img.shields.io/crates/v/searchez)](https://crates.io/crates/searchez)
+[![Documentation](https://docs.rs/searchez/badge.svg)](https://docs.rs/searchez)
+[![License](https://img.shields.io/crates/l/searchez)](LICENSE)
 
 > **A searchable-model layer for Rust.** Make a type searchable, keep its index
 > in sync as records change, and search with real relevance ranking — over a
@@ -16,7 +16,7 @@
 Rust has excellent search **engines** (tantivy, meilisearch, opensearch) and,
 until now, nothing above them. Every project rewrites the same three things: the
 `to_document()` mapping, the "call the search client after every save", and a
-one-off backfill binary. **searchex is that missing layer** — the Rust analog of
+one-off backfill binary. **searchez is that missing layer** — the Rust analog of
 Ruby's Searchkick.
 
 ---
@@ -25,13 +25,13 @@ Ruby's Searchkick.
 
 ```toml
 [dependencies]
-searchex = "0.1"
+searchez = "0.1"
 ```
 
 ## Quick start
 
 ```rust
-use searchex::{Searchable, SearchEngine, MemoryBackend, Document, Query};
+use searchez::{Searchable, SearchEngine, MemoryBackend, Document, Query};
 
 struct Product { id: u64, name: String, in_stock: bool }
 
@@ -45,7 +45,7 @@ impl Searchable for Product {
     }
 }
 
-# async fn demo() -> searchex::Result<()> {
+# async fn demo() -> searchez::Result<()> {
 let engine = SearchEngine::new(MemoryBackend::new());
 
 engine.index(&Product { id: 1, name: "Dark Roast Coffee".into(), in_stock: true }).await?;
@@ -136,11 +136,11 @@ A production backend backed by a [Meilisearch](https://www.meilisearch.com/)
 server:
 
 ```toml
-searchex = { version = "0.1", features = ["meilisearch"] }
+searchez = { version = "0.1", features = ["meilisearch"] }
 ```
 
 ```rust,ignore
-use searchex::{SearchEngine, MeilisearchBackend};
+use searchez::{SearchEngine, MeilisearchBackend};
 
 let backend = MeilisearchBackend::new("http://localhost:7700", Some("masterKey"))?;
 // Meilisearch only filters on fields declared filterable — do this once at setup:
@@ -150,10 +150,10 @@ let engine = SearchEngine::new(backend);
 // ...everything else is identical to the in-memory example.
 ```
 
-Two Meilisearch specifics searchex handles or surfaces:
+Two Meilisearch specifics searchez handles or surfaces:
 
-- **Primary key** — searchex injects its id into each document under
-  `searchex_id` and declares it the primary key. Ids should therefore match
+- **Primary key** — searchez injects its id into each document under
+  `searchez_id` and declares it the primary key. Ids should therefore match
   Meilisearch's `^[a-zA-Z0-9_-]+$` (avoid `/`, `.`, spaces).
 - **Filterable fields** — call `set_filterable_attributes` once per index for any
   field you filter on, or filtered searches error (a Meilisearch requirement).
@@ -206,4 +206,4 @@ Made with ❤️ by [Srotas Space](https://open-source.srotas.space)
 ---
 
 
-[![GitHub stars](https://img.shields.io/github/stars/srotas-space/searchex?style=social)](https://github.com/srotas-space/searchex)
+[![GitHub stars](https://img.shields.io/github/stars/srotas-space/searchez?style=social)](https://github.com/srotas-space/searchez)
